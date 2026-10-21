@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap');
+
+:root { --paper: #f5f4ef; --blue: #385ba1; --ink: #333e50; --muted: #717a86; }
+* { box-sizing: border-box; }
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+body { background: var(--paper); color: var(--ink); font-family: 'DM Sans', Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+.world { position: relative; width: 100%; height: 100vh; height: 100dvh; overflow: hidden; isolation: isolate; }
+.world::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse at 67% 46%, #e7edf359 0, transparent 46%); }
+a { color: inherit; text-decoration: none; }
+a:focus-visible, canvas:focus-visible { outline: 1px solid var(--blue); outline-offset: 7px; }
+header { position: absolute; top: 0; left: 0; width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 35px 4.5%; z-index: 3; }
+.signature { font-size: 18px; letter-spacing: -.8px; color: var(--blue); display: flex; align-items: center; gap: 9px; }
+.icon { font-family: Georgia, serif; font-size: 33px; line-height: 25px; }
+.title { position: absolute; left: 9%; top: 24%; z-index: 2; pointer-events: none; }
+.eyebrow { color: var(--blue); font-size: 9px; letter-spacing: 2px; }
+.title h1 { font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(50px, 5.6vw, 96px); line-height: .98; font-weight: 400; letter-spacing: -2.8px; margin: 25px 0; }
+.title h1 em { font-weight: 400; color: var(--blue); }
+.title p { color: var(--muted); font-size: 18px; line-height: 1.8; margin: 0; }
+.sculpture { position: absolute; left: 35%; top: 8%; width: 62%; height: 77%; z-index: 1; }
+#orb { display: none; width: 100%; height: 100%; cursor: grab; touch-action: none; position: absolute; inset: 0; }
+#orb:active { cursor: grabbing; }
+#fallback { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); width: min(42vw, 50vh); height: min(42vw, 50vh); object-fit: cover; border-radius: 50%; opacity: 1; box-shadow: inset -12px -20px 30px #3a466c22; transition: opacity .4s; z-index: -1; }
+.webgl-ready #fallback { opacity: 0; }
+.shadow { position: absolute; left: 50%; top: 87%; transform: translateX(-50%); width: 36%; height: 3%; border-radius: 50%; background: #2c487e; filter: blur(19px); opacity: .1; z-index: -1; }
+.oracle { position: absolute; left: 50%; bottom: 11%; transform: translateX(-50%); text-align: center; z-index: 3; width: min(650px, 80%); }
+.oracle p { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: clamp(22px, 2.1vw, 32px); font-weight: 400; line-height: 1.15; margin: 0 auto; max-width: 600px; color: var(--blue); min-height: 1.2em; }
+
+@media (min-width: 1700px) {
+  .title { left: 12%; }
+  .sculpture { left: 36%; width: 56%; }
+}
+@media (max-width: 900px) {
+  .title { left: 7%; top: 25%; }
+  .title h1 { font-size: 64px; }
+  .sculpture { left: 34%; width: 66%; }
+}
+@media (max-width: 600px) {
+  header { padding: 23px 6%; }
+  .signature { font-size: 16px; }
+  .title { top: 14%; left: 8%; width: 84%; }
+  .eyebrow { font-size: 7px; letter-spacing: 1.5px; }
+  .title h1 { font-size: clamp(43px, 11.8vw, 67px); line-height: .98; letter-spacing: -1.5px; margin: 15px 0 0; max-width: 345px; }
+  .title h1 br { display: none; }
+  .title h1 em { white-space: normal; }
+  .title p { display: none; }
+  .sculpture { left: 0; top: 31%; width: 100%; height: 44%; }
+  #fallback { width: min(65vw, 31vh); height: min(65vw, 31vh); }
+  .shadow { top: 90%; width: 40%; height: 3%; filter: blur(14px); }
+  .oracle { bottom: 11%; width: 82%; }
+  .oracle p { font-size: 24px; max-width: 330px; }
+}
+@media (max-height: 650px) and (min-width: 601px) {
+  header { padding-top: 22px; }
+  .title { top: 24%; }
+  .title h1 { font-size: 55px; margin: 17px 0; }
+  .title p { font-size: 16px; }
+  .sculpture { top: 6%; height: 77%; }
+  .oracle { bottom: 10%; }
+  .oracle p { font-size: 23px; }
+}
+@media (max-height: 700px) and (max-width: 600px) {
+  header { padding-top: 17px; }
+  .title { top: 13%; }
+  .title h1 { font-size: 42px; max-width: 285px; margin-top: 12px; }
+  .sculpture { top: 30%; height: 43%; }
+  .oracle { bottom: 11%; }
+  .oracle p { font-size: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

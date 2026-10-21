@@ -1,0 +1,10 @@
+node_modules/
+.next/
+out/
+dist/
+.vercel/
+.openai/
+.env*
+*.tsbuildinfo
+*.log
+.DS_Store
