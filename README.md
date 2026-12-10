@@ -8,25 +8,25 @@ three tiny orbiting chips, and the fixed line “That Awesome.”
 Use Node.js 22 or newer (Node.js 24 LTS recommended).
 
 ```sh
-npm install
-npm run dev
+bun install
+bun run dev
 ```
 
 Open http://localhost:3000. For a reproducible production check:
 
 ```sh
-npm ci
-npm run typecheck
-npm run build
-npm start
+bun install --frozen-lockfile
+bun run typecheck
+bun run build
+bun run start
 ```
 
 ## Deploy with Vercel
 
-1. In Vercel, select **Add New → Project** and import `mikidoodle/kaisphere`.
+1. In Vercel, select **Add New → Project** and import `hackclub/kaisphere`.
 2. Select the `main` branch and leave the root directory at the repository root.
-3. Use the detected **Next.js** framework preset, Node.js 24, and the default
-   install/build/output settings (`npm run build`). No environment variables are required.
+3. Use the detected **Next.js** framework preset, Node.js 24, and Bun from
+   `bun.lock` (`bun install`, then `bun run build`). No environment variables are required.
 4. Select **Deploy** when ready.
 
 This repository does not create or modify a Vercel deployment itself.
@@ -61,7 +61,7 @@ Next.js 16.4.2 and React/React DOM 19.3.1 were verified against the npm registry
 the current stable families were checked against the
 [Next.js installation documentation](https://nextjs.org/docs/app/getting-started/installation)
 and [React release index](https://react.dev/versions).
-Exact installed versions and integrity hashes are captured in `package-lock.json`.
+Exact installed versions and integrity hashes are captured in `bun.lock`.
 
 ## Verification
 
